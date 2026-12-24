@@ -1,0 +1,56 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Admin Dapur Rasa</title>
+<link href="https://fonts.googleapis.com/css2?family=Poppins:wght@400;600;700&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="../assets/style.css">
+<link rel="stylesheet" href="admin.css">
+</head>
+<body class="admin">
+<header class="header"><div class="nav-container">
+<h1 class="logo">Admin Dapur Rasa</h1><a href="../user/index.html">Lihat toko</a>
+</div></header>
+
+<main class="container">
+<form id="login" class="panel">
+  <div class="form-group"><label for="pass">Kata sandi admin</label><input type="password" id="pass" required></div>
+  <button class="btn main">Masuk</button>
+</form>
+
+<div id="app" hidden>
+  <div id="stats"></div>
+  <nav class="tabs">
+    <button class="btn-filter active" data-tab="orders">Pesanan</button>
+    <button class="btn-filter" data-tab="menu">Menu</button>
+    <button class="btn-filter" data-tab="cats">Kategori</button>
+  </nav>
+
+  <section id="orders" class="panel"></section>
+
+  <section id="menu" hidden>
+    <form id="menu-form" class="panel">
+      <input type="hidden" id="m-id">
+      <div class="form-group"><label for="m-name">Nama menu</label><input id="m-name" required></div>
+      <div class="form-group"><label for="m-cat">Kategori</label><select id="m-cat" required></select></div>
+      <div class="form-group"><label for="m-price">Harga (Rp)</label><input type="number" id="m-price" min="0" required></div>
+      <div class="form-group"><label for="m-desc">Deskripsi</label><textarea id="m-desc"></textarea></div>
+      <div class="form-group"><label for="m-img">Gambar (URL atau nama file di folder web)</label><input id="m-img" required></div>
+      <div class="form-group"><label for="m-file">Atau unggah foto</label><input type="file" id="m-file" accept="image/*"></div>
+      <button class="btn main">Simpan menu</button> <button type="reset" class="btn">Batal</button>
+    </form>
+    <div id="menu-list" class="panel"></div>
+  </section>
+
+  <section id="cats" hidden class="panel">
+    <form id="cat-form" class="row"><input id="c-name" class="grow btn" placeholder="Nama kategori baru" required><button class="btn main">Tambah kategori</button></form>
+    <div id="cat-list"></div>
+  </section>
+</div>
+</main>
+<script src="../assets/data.js"></script>
+<script src="../assets/script.js"></script>
+<script src="admin.js"></script>
+</body>
+</html>

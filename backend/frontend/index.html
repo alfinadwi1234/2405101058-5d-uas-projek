@@ -1,0 +1,173 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Web Order Dapur Rasa</title>
+    
+    <link href="https://fonts.googleapis.com/css2?family=Poppins:wght@300;400;600;700&display=swap" rel="stylesheet">
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+    <link rel="stylesheet" href="style.css">
+</head>
+<body>
+
+    
+    <header class="header">
+        <div class="nav-container">
+            <h1 class="logo"><i class="fa-solid fa-utensils"></i> Dapur Rasa</h1>
+            <div class="cart-icon-btn" onclick="toggleCartModal()">
+                <i class="fa-solid fa-cart-shopping"></i>
+                <span id="cart-badge" class="badge">0</span>
+            </div>
+        </div>
+    </header>
+
+    
+    <section class="hero">
+        <div class="hero-content">
+            <h2>Selamat Datang di Dapur Rasa</h2>
+            <p>Pesan makanan dan minuman favoritmu secara langsung dan praktis!</p>
+        </div>
+    </section>
+
+   
+    <main class="container">
+       
+        <section class="controls-section">
+            <div class="search-box">
+                <i class="fa-solid fa-magnifying-glass"></i>
+                <input type="text" id="search-input" placeholder="Cari menu favoritmu..." oninput="filterMenu()">
+            </div>
+            <div class="category-buttons">
+                <button class="btn-filter active" onclick="setCategory('Semua', this)">Semua</button>
+                <button class="btn-filter" onclick="setCategory('Makanan Utama', this)">Makanan Utama</button>
+                <button class="btn-filter" onclick="setCategory('Minuman', this)">Minuman</button>
+                <button class="btn-filter" onclick="setCategory('Snack', this)">Snack</button>
+                <button class="btn-filter" onclick="setCategory('Paket Hemat', this)">Paket Hemat</button>
+            </div>
+        </section>
+
+        <!-- Menu Grid -->
+        <section class="menu-grid" id="menu-container">
+            <!-- Data menu dirender melalui JavaScript -->
+        </section>
+
+        <!-- Bagian Ulasan Pelanggan -->
+        <section class="reviews-section" id="reviews-section">
+            <div class="reviews-header">
+                <div>
+                    <h2><i class="fa-solid fa-star"></i> Ulasan Pelanggan</h2>
+                    <p>Boleh pakai nama asli maupun nama samaran biar makin nyaman berbagi cerita.</p>
+                </div>
+                <div class="rating-summary" id="rating-summary">
+                    <!-- Ringkasan rating diupdate via JS -->
+                </div>
+            </div>
+
+            <div class="reviews-layout">
+                <!-- Form Tambah Ulasan -->
+                <form class="review-form" id="review-form" onsubmit="handleAddReview(event)">
+                    <h3>Tulis Ulasan</h3>
+
+                    <div class="form-group">
+                        <label for="reviewer-name">Nama / Nama Samaran *</label>
+                        <input type="text" id="reviewer-name" required placeholder="Contoh: Pejuang Nasi Goreng, Anonim07, atau Nama Kamu">
+                    </div>
+
+                    <div class="form-group checkbox-group">
+                        <input type="checkbox" id="use-alias-hint" onchange="toggleAliasPreset()">
+                        <label for="use-alias-hint">Isi otomatis contoh nama samaran</label>
+                    </div>
+
+                    <div class="form-group">
+                        <label for="review-rating">Rating *</label>
+                        <select id="review-rating" required>
+                            <option value="5">★★★★★ (5 - Mantap banget)</option>
+                            <option value="4">★★★★☆ (4 - Enak & pas)</option>
+                            <option value="3">★★★☆☆ (3 - Lumayan)</option>
+                            <option value="2">★★☆☆☆ (2 - Kurang cocok)</option>
+                            <option value="1">★☆☆☆☆ (1 - Perlu perbaikan)</option>
+                        </select>
+                    </div>
+
+                    <div class="form-group">
+                        <label for="review-menu">Menu yang Dinilai (Opsional)</label>
+                        <select id="review-menu">
+                            <option value="Umum / Semua Menu">Umum / Semua Menu</option>
+                        </select>
+                    </div>
+
+                    <div class="form-group">
+                        <label for="review-comment">Komentar Ulasan *</label>
+                        <textarea id="review-comment" rows="3" required placeholder="Ceritakan rasa, porsi, atau pelayanan Dapur Rasa..."></textarea>
+                    </div>
+
+                    <button type="submit" class="btn-submit-review">
+                        <i class="fa-solid fa-paper-plane"></i> Kirim Ulasan
+                    </button>
+                </form>
+
+                <!-- Daftar Ulasan -->
+                <div class="reviews-list-wrapper">
+                    <div class="reviews-list" id="reviews-list">
+                        <!-- Daftar ulasan dirender via JS -->
+                    </div>
+                </div>
+            </div>
+        </section>
+    </main>
+
+    <!-- Cart Modal Overlay -->
+    <div class="modal-overlay" id="cart-modal">
+        <div class="modal-content">
+            <div class="modal-header">
+                <h3><i class="fa-solid fa-bag-shopping"></i> Keranjang Belanja</h3>
+                <span class="close-btn" onclick="toggleCartModal()">&times;</span>
+            </div>
+            
+            <div class="modal-body">
+                <!-- List Item Keranjang -->
+                <div id="cart-items" class="cart-items-list">
+                    <!-- Item keranjang dimasukkan via JavaScript -->
+                </div>
+
+                <div class="cart-summary">
+                    <span>Total Pembayaran:</span>
+                    <strong id="cart-total-price">Rp 0</strong>
+                </div>
+
+                <hr class="divider">
+
+                <!-- Form Data Pemesan -->
+                <form id="checkout-form" onsubmit="handleCheckout(event)">
+                    <h4>Data Pengiriman</h4>
+                    <div class="form-group">
+                        <label for="buyer-name">Nama Lengkap *</label>
+                        <input type="text" id="buyer-name" required placeholder="Masukkan nama Anda">
+                    </div>
+                    <div class="form-group">
+                        <label for="buyer-phone">Nomor WhatsApp *</label>
+                        <input type="tel" id="buyer-phone" required placeholder="Contoh: 08123456789">
+                    </div>
+                    <div class="form-group">
+                        <label for="buyer-address">Alamat Pengiriman *</label>
+                        <textarea id="buyer-address" rows="3" required placeholder="Masukkan alamat lengkap pengiriman"></textarea>
+                    </div>
+                    <div class="form-group">
+                        <label for="buyer-notes">Catatan Tambahan (Opsional)</label>
+                        <input type="text" id="buyer-notes" placeholder="Contoh: Pedas sedang, tanpa timun">
+                    </div>
+
+                    <button type="submit" class="btn-whatsapp">
+                        <i class="fa-brands fa-whatsapp"></i> Kirim Pesanan via WhatsApp
+                    </button>
+                </form>
+            </div>
+        </div>
+    </div>
+
+    <!-- JavaScript File -->
+    <script src="data.js"></script>
+    <script src="script.js"></script>
+</body>
+</html>
